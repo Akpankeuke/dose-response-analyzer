@@ -23,7 +23,7 @@ The page has a keyword title and description, canonical link, Open Graph and Twi
 
     ./set-domain.sh https://your-domain.com
 
-This replaces the placeholder in the canonical link, Open Graph tags, structured data, robots.txt and sitemap. Host the folder on any static host (GitHub Pages, Netlify, Cloudflare Pages).
+This replaces the placeholder in the canonical link, Open Graph tags, structured data, robots.txt and sitemap. Host the folder on any static host (Netlify, Cloudflare Pages, GitHub Pages). See `HOSTING.md` for the steps.
 
 ## Validation
 
@@ -35,8 +35,8 @@ Run `./run_tests.sh` (Node, Python with scipy, and Chrome via Playwright are nee
 | published | 16 comparisons with published results: Bliss/Dobson probit and logit, the budworm data (Venables & Ripley), and the SAS PROC PROBIT documentation example |
 | helpers, chart, export, compare, history | 24, 15, 19, 6, 23 |
 | crosscheck | 400 random datasets against an independent scipy fit, both interval methods (agreement ~1e-9) |
-| seo | 17 static checks of the page markup |
-| browser | 98 checks of the interface |
+| seo | 85 static checks of the page markup |
+| browser | 130 checks of the interface |
 
 Known, documented differences from other software:
 
