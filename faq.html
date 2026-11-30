@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>LC50 Calculator FAQ: Probit, Logit and Abbott's Correction</title>
+        <meta
+            name="description"
+            content="Answers about probit versus logit, log10 scales, Abbott's correction, Fieller limits, data privacy and accuracy of the LC50 calculator."
+        />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href="https://YOUR-DOMAIN.example/faq.html" />
+        <meta name="theme-color" content="#ffffff" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23d24a0b'/%3E%3Cpath d='M9 29C21 29 19 11 31 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20.5' r='3' fill='white'/%3E%3C/svg%3E"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dose–Response Analyzer" />
+        <meta
+            property="og:title"
+            content="LC50 Calculator FAQ: Probit, Logit and Abbott's Correction"
+        />
+        <meta
+            property="og:description"
+            content="Answers about probit versus logit, log10 scales, Abbott's correction, Fieller limits, data privacy and accuracy of the LC50 calculator."
+        />
+        <meta property="og:url" content="https://YOUR-DOMAIN.example/faq.html" />
+        <meta property="og:image" content="https://YOUR-DOMAIN.example/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="Dose–response curve with the LC50 marked and a confidence interval"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="LC50 Calculator FAQ: Probit, Logit and Abbott's Correction"
+        />
+        <meta
+            name="twitter:description"
+            content="Answers about probit versus logit, log10 scales, Abbott's correction, Fieller limits, data privacy and accuracy of the LC50 calculator."
+        />
+        <meta name="twitter:image" content="https://YOUR-DOMAIN.example/og-image.png" />
+        <link rel="stylesheet" href="style.css" />
+        <script src="site.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "What is an LC50, LD50 or EC50?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "It is the concentration or dose that produces a response in 50% of the test subjects. LC50 and LD50 describe lethal concentration and lethal dose, while EC50 and ED50 describe an effective concentration or dose. The same statistics apply to all four; only the label changes."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "When should I use probit and when logit?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Both fit an S-shaped curve to counts of responders and usually give very similar LC50 values. Probit is the traditional choice in toxicology and insecticide work (Finney, 1971); logit is common in biostatistics and pharmacology. The Compare models panel ranks all four variants by AIC so you can see whether the choice matters for your data."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Should I use a log10 concentration scale?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Usually yes when concentrations step up by a constant ratio, such as 1, 2, 4, 8, 16. The tool detects this pattern and suggests log10. Use the linear scale only when the response is expected to follow concentration directly."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What is Abbott's correction?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "It adjusts for deaths or responses that happen without treatment. If your untreated control shows more than 5% response, the tool automatically corrects the treated groups before fitting. A control response above 20% is flagged because the experiment is usually considered unreliable at that level."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Why Fieller confidence limits instead of the delta method?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Fieller's theorem (fiducial limits) is the method recommended by Finney and used by SAS PROC PROBIT and SPSS. It handles the skewed uncertainty of an LC50 better than the delta method, and it reports the limits as unbounded when the slope is not significantly different from zero instead of inventing a narrow range. The delta method is available under Advanced options."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Is my data uploaded anywhere?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. All calculations run in your browser. The last session is saved only in your own browser storage, and Clear all removes it. Analyses you save are kept the same way until you delete them."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What kind of data does it accept?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Counted yes/no responses: for each concentration, the number of subjects exposed and the number that responded (died, germinated, reacted). You can paste three columns straight from Excel. Continuous measurements, such as absorbance or growth rate, need a different model and are not supported."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How accurate is it?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The fitting engine is checked against published results (Bliss and Dobson, the tobacco budworm data, and the SAS PROC PROBIT documentation example) and against an independent scipy fit on random datasets. Probit standard errors can differ from SAS in the third or fourth digit because SAS uses the observed rather than expected information matrix. Always check results against your own method before publication."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body id="top">
+        <a class="skip" href="#main">Skip to the content</a>
+        <header class="nav">
+            <div class="wrap nav-in">
+                <a class="brand" href="index.html" aria-label="Dose–Response Analyzer, home">
+                    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+                        <circle cx="20" cy="20" r="20" fill="#d24a0b" />
+                        <path
+                            d="M9 29 C 21 29, 19 11, 31 11"
+                            fill="none"
+                            stroke="#fff"
+                            stroke-width="2.8"
+                            stroke-linecap="round"
+                        />
+                        <circle cx="20" cy="20.5" r="3" fill="#fff" />
+                    </svg>
+                    <span>
+                        Dose–Response
+                        <b>Analyzer</b>
+                    </span>
+                </a>
+                <button
+                    type="button"
+                    class="nav-toggle"
+                    id="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="nav-links"
+                    aria-label="Menu"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav aria-label="Main" class="nav-links" id="nav-links">
+                    <a href="index.html#tool">Calculator</a>
+                    <a href="index.html#saved">
+                        Saved
+                        <span class="count" id="nav-count" hidden>0</span>
+                    </a>
+                    <a href="how-it-works.html">How it works</a>
+                    <a href="use-cases.html">Use cases</a>
+                    <a href="method.html">Method</a>
+                    <a href="faq.html" aria-current="page">FAQ</a>
+                    <a class="btn nav-cta" href="index.html#tool">Start analysing</a>
+                </nav>
+            </div>
+        </header>
+        <main id="main">
+            <section id="faq" class="band alt" aria-labelledby="h-faq">
+                <div class="wrap narrow">
+                    <h1 class="sec-title" id="h-faq">Frequently asked questions</h1>
+                    <details class="faq-item">
+                        <summary>What is an LC50, LD50 or EC50?</summary>
+                        <p>
+                            It is the concentration or dose that produces a response in 50% of the
+                            test subjects. LC50 and LD50 describe lethal concentration and lethal
+                            dose, while EC50 and ED50 describe an effective concentration or dose.
+                            The same statistics apply to all four; only the label changes.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>When should I use probit and when logit?</summary>
+                        <p>
+                            Both fit an S-shaped curve to counts of responders and usually give very
+                            similar LC50 values. Probit is the traditional choice in toxicology and
+                            insecticide work (Finney, 1971); logit is common in biostatistics and
+                            pharmacology. The Compare models panel ranks all four variants by AIC so
+                            you can see whether the choice matters for your data.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Should I use a log10 concentration scale?</summary>
+                        <p>
+                            Usually yes when concentrations step up by a constant ratio, such as 1,
+                            2, 4, 8, 16. The tool detects this pattern and suggests log10. Use the
+                            linear scale only when the response is expected to follow concentration
+                            directly.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What is Abbott&#x27;s correction?</summary>
+                        <p>
+                            It adjusts for deaths or responses that happen without treatment. If
+                            your untreated control shows more than 5% response, the tool
+                            automatically corrects the treated groups before fitting. A control
+                            response above 20% is flagged because the experiment is usually
+                            considered unreliable at that level.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            Why Fieller confidence limits instead of the delta method?
+                        </summary>
+                        <p>
+                            Fieller&#x27;s theorem (fiducial limits) is the method recommended by
+                            Finney and used by SAS PROC PROBIT and SPSS. It handles the skewed
+                            uncertainty of an LC50 better than the delta method, and it reports the
+                            limits as unbounded when the slope is not significantly different from
+                            zero instead of inventing a narrow range. The delta method is available
+                            under Advanced options.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Is my data uploaded anywhere?</summary>
+                        <p>
+                            No. All calculations run in your browser. The last session is saved only
+                            in your own browser storage, and Clear all removes it. Analyses you save
+                            are kept the same way until you delete them.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What kind of data does it accept?</summary>
+                        <p>
+                            Counted yes/no responses: for each concentration, the number of subjects
+                            exposed and the number that responded (died, germinated, reacted). You
+                            can paste three columns straight from Excel. Continuous measurements,
+                            such as absorbance or growth rate, need a different model and are not
+                            supported.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How accurate is it?</summary>
+                        <p>
+                            The fitting engine is checked against published results (Bliss and
+                            Dobson, the tobacco budworm data, and the SAS PROC PROBIT documentation
+                            example) and against an independent scipy fit on random datasets. Probit
+                            standard errors can differ from SAS in the third or fourth digit because
+                            SAS uses the observed rather than expected information matrix. Always
+                            check results against your own method before publication.
+                        </p>
+                    </details>
+                </div>
+            </section>
+            <section class="cta" aria-labelledby="h-cta">
+                <div class="wrap cta-in">
+                    <div>
+                        <h2 id="h-cta">Got your counts ready?</h2>
+                        <p>
+                            Paste them in and get your LC50, confidence limits and chart in seconds.
+                            Nothing is uploaded.
+                        </p>
+                    </div>
+                    <a class="btn light big" href="index.html#tool">Open the calculator</a>
+                </div>
+            </section>
+        </main>
+        <footer class="site-foot">
+            <div class="wrap foot-grid">
+                <div class="foot-brand">
+                    <a class="brand" href="index.html">
+                        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+                            <circle cx="20" cy="20" r="20" fill="#d24a0b" />
+                            <path
+                                d="M9 29 C 21 29, 19 11, 31 11"
+                                fill="none"
+                                stroke="#fff"
+                                stroke-width="2.8"
+                                stroke-linecap="round"
+                            />
+                            <circle cx="20" cy="20.5" r="3" fill="#fff" />
+                        </svg>
+                        <span>
+                            Dose–Response
+                            <b>Analyzer</b>
+                        </span>
+                    </a>
+                    <p>
+                        Free probit and logit dose-response analysis for biologists, toxicologists
+                        and students. Runs in your browser; your data is never uploaded.
+                    </p>
+                </div>
+                <nav aria-label="Calculator links">
+                    <h2>Calculator</h2>
+                    <ul>
+                        <li><a href="index.html#tool">Open the calculator</a></li>
+                        <li><a href="index.html#saved">Saved analyses</a></li>
+                        <li><a href="how-it-works.html">How it works</a></li>
+                        <li><a href="use-cases.html">Use cases</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Learn links">
+                    <h2>Learn</h2>
+                    <ul>
+                        <li><a href="method.html">Method and validation</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="#top">Back to top</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Good to know</h2>
+                    <ul class="plain">
+                        <li>
+                            Results follow the standard Finney probit method. Other programs may
+                            give slightly different intervals because of differences in how control
+                            mortality and heterogeneity are handled.
+                        </li>
+                        <li>
+                            Your last session is remembered in this browser only. Clear all removes
+                            it. Analyses you save stay until you delete them.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="wrap foot-bar">
+                <span>
+                    ©
+                    <span id="year">2026</span>
+                    Dose–Response Analyzer
+                </span>
+                <span>
+                    Quantal responses only · Verify against your own method before publication
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

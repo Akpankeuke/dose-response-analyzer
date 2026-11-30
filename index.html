@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>LC50 Calculator: Free Probit &amp; Logit Dose–Response Analysis</title>
+        <meta
+            name="description"
+            content="Free LC50, LD50 &amp; EC50 calculator: probit and logit dose-response analysis with Fieller limits, Abbott's correction and charts. Runs privately in your browser."
+        />
+        <meta
+            name="keywords"
+            content="LC50 calculator, LD50 calculator, EC50 calculator, probit analysis, logit analysis, dose-response analysis, bioassay, Abbott's correction, Fieller confidence limits"
+        />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href="https://YOUR-DOMAIN.example/" />
+        <meta name="theme-color" content="#ffffff" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23d24a0b'/%3E%3Cpath d='M9 29C21 29 19 11 31 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20.5' r='3' fill='white'/%3E%3C/svg%3E"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dose–Response Analyzer" />
+        <meta
+            property="og:title"
+            content="LC50 Calculator: Free Probit &amp; Logit Dose–Response Analysis"
+        />
+        <meta
+            property="og:description"
+            content="Free LC50, LD50 &amp; EC50 calculator: probit and logit dose-response analysis with Fieller limits, Abbott's correction and charts. Runs privately in your browser."
+        />
+        <meta property="og:url" content="https://YOUR-DOMAIN.example/" />
+        <meta property="og:image" content="https://YOUR-DOMAIN.example/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="Dose–response curve with the LC50 marked and a confidence interval"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="LC50 Calculator: Free Probit &amp; Logit Dose–Response Analysis"
+        />
+        <meta
+            name="twitter:description"
+            content="Free LC50, LD50 &amp; EC50 calculator: probit and logit dose-response analysis with Fieller limits, Abbott's correction and charts. Runs privately in your browser."
+        />
+        <meta name="twitter:image" content="https://YOUR-DOMAIN.example/og-image.png" />
+        <link rel="stylesheet" href="style.css" />
+        <script src="site.js"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "Dose–Response Analyzer",
+                        "alternateName": "LC50 Calculator",
+                        "url": "https://YOUR-DOMAIN.example/",
+                        "description": "Free LC50, LD50 & EC50 calculator: probit and logit dose-response analysis with Fieller limits, Abbott's correction and charts. Runs privately in your browser.",
+                        "applicationCategory": "ScientificApplication",
+                        "operatingSystem": "Any (web browser)",
+                        "browserRequirements": "Requires JavaScript",
+                        "isAccessibleForFree": true,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": "0",
+                            "priceCurrency": "USD"
+                        },
+                        "featureList": [
+                            "Probit and logit dose-response regression",
+                            "LC50, LD50, EC50 and ED50 with confidence limits",
+                            "Fieller and delta-method intervals",
+                            "Abbott's correction for control mortality",
+                            "Goodness-of-fit tests and model comparison by AIC",
+                            "Chart, CSV and Word-ready table export"
+                        ]
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body id="top">
+        <a class="skip" href="#tool">Skip to the calculator</a>
+        <header class="nav">
+            <div class="wrap nav-in">
+                <a class="brand" href="#top" aria-label="Dose–Response Analyzer, home">
+                    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+                        <circle cx="20" cy="20" r="20" fill="#d24a0b" />
+                        <path
+                            d="M9 29 C 21 29, 19 11, 31 11"
+                            fill="none"
+                            stroke="#fff"
+                            stroke-width="2.8"
+                            stroke-linecap="round"
+                        />
+                        <circle cx="20" cy="20.5" r="3" fill="#fff" />
+                    </svg>
+                    <span>
+                        Dose–Response
+                        <b>Analyzer</b>
+                    </span>
+                </a>
+                <button
+                    type="button"
+                    class="nav-toggle"
+                    id="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="nav-links"
+                    aria-label="Menu"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav aria-label="Main" class="nav-links" id="nav-links">
+                    <a href="#tool" aria-current="page">Calculator</a>
+                    <a href="#saved">
+                        Saved
+                        <span class="count" id="nav-count" hidden>0</span>
+                    </a>
+                    <a href="how-it-works.html">How it works</a>
+                    <a href="use-cases.html">Use cases</a>
+                    <a href="method.html">Method</a>
+                    <a href="faq.html">FAQ</a>
+                    <a class="btn nav-cta" href="#tool">Start analysing</a>
+                </nav>
+            </div>
+        </header>
+        <main id="main">
+            <section class="hero" aria-labelledby="h-hero">
+                <div class="wrap hero-in">
+                    <div class="hero-copy">
+                        <p class="eyebrow">Free · No sign-up · Private</p>
+                        <h1 id="h-hero">
+                            Find your
+                            <span class="grad">LC50</span>
+                            in seconds, not hours
+                        </h1>
+                        <p class="lede">
+                            Probit and logit dose-response analysis for LC50, LD50, EC50 and ED50.
+                            Paste your counts, get the estimate, confidence limits, a
+                            publication-ready chart and a Methods paragraph.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn big" href="#tool">Open the calculator</a>
+                            <button type="button" class="btn ghost big" id="hero-example">
+                                Try an example
+                            </button>
+                        </div>
+                        <ul class="trust">
+                            <li>
+                                <span class="dot"></span>
+                                Fieller confidence limits
+                            </li>
+                            <li>
+                                <span class="dot"></span>
+                                Abbott's correction
+                            </li>
+                            <li>
+                                <span class="dot"></span>
+                                Checked against published data
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tool" class="tool-sec" aria-label="Dose–response calculator">
+                <div class="wrap layout">
+                    <section class="panel input" id="input-panel" aria-labelledby="h-data">
+                        <h2 id="h-data">
+                            <span class="step" aria-hidden="true">1</span>
+                            Your data
+                        </h2>
+
+                        <div class="field-row">
+                            <label class="field">
+                                <span>Concentration unit</span>
+                                <input
+                                    id="unit"
+                                    type="text"
+                                    placeholder="mg/L, ppm, mL/100 mL"
+                                    autocomplete="off"
+                                />
+                            </label>
+                            <label class="field">
+                                <span>Report as</span>
+                                <select id="prefix">
+                                    <option value="LC">LC – lethal conc.</option>
+                                    <option value="LD">LD – lethal dose</option>
+                                    <option value="EC">EC – effective conc.</option>
+                                    <option value="ED">ED – effective dose</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <table class="data" id="data-table">
+                            <caption class="sr-only">
+                                Dose groups. One row per concentration, or one per replicate.
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        Concentration
+                                        <span class="unit-hint" id="unit-hint"></span>
+                                    </th>
+                                    <th scope="col">Number exposed</th>
+                                    <th scope="col" id="th-resp">Number dead</th>
+                                    <th scope="col"><span class="sr-only">Remove row</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                        <p class="hint" id="paste-msg" role="status">
+                            Tip: copy three columns from Excel and paste them straight into the
+                            table.
+                        </p>
+                        <div class="btn-row">
+                            <button type="button" id="add-row" class="btn ghost">Add row</button>
+                            <button type="button" id="example" class="btn ghost">
+                                Load an example
+                            </button>
+                            <button type="button" id="clear" class="btn ghost">Clear all</button>
+                        </div>
+
+                        <fieldset class="control">
+                            <legend>
+                                Untreated control
+                                <em>(optional)</em>
+                            </legend>
+                            <div class="field-row">
+                                <label class="field">
+                                    <span>Number exposed</span>
+                                    <input
+                                        id="ctl-n"
+                                        type="number"
+                                        min="1"
+                                        step="1"
+                                        inputmode="numeric"
+                                    />
+                                </label>
+                                <label class="field">
+                                    <span id="ctl-resp-label">Number dead</span>
+                                    <input
+                                        id="ctl-dead"
+                                        type="number"
+                                        min="0"
+                                        step="1"
+                                        inputmode="numeric"
+                                    />
+                                </label>
+                            </div>
+                            <p class="hint">
+                                A control response above 5% triggers Abbott's correction
+                                automatically.
+                            </p>
+                        </fieldset>
+
+                        <h2 id="h-model">
+                            <span class="step" aria-hidden="true">2</span>
+                            Model
+                        </h2>
+                        <div class="seg-row">
+                            <fieldset class="seg-field">
+                                <legend>Link function</legend>
+                                <div class="seg">
+                                    <input
+                                        type="radio"
+                                        name="link"
+                                        id="link-probit"
+                                        value="probit"
+                                        checked
+                                    />
+                                    <label for="link-probit">Probit</label>
+                                    <input type="radio" name="link" id="link-logit" value="logit" />
+                                    <label for="link-logit">Logit</label>
+                                </div>
+                            </fieldset>
+                            <fieldset class="seg-field">
+                                <legend>Concentration scale</legend>
+                                <div class="seg">
+                                    <input
+                                        type="radio"
+                                        name="scale"
+                                        id="scale-linear"
+                                        value="linear"
+                                        checked
+                                    />
+                                    <label for="scale-linear">Linear</label>
+                                    <input
+                                        type="radio"
+                                        name="scale"
+                                        id="scale-log10"
+                                        value="log10"
+                                    />
+                                    <label for="scale-log10">Log10</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <p id="scale-hint" class="hint tip" hidden>
+                            Your concentrations step up by a constant ratio, so a log scale is
+                            usually the right choice.
+                            <button type="button" id="use-log" class="link">Switch to log10</button>
+                        </p>
+
+                        <details class="adv">
+                            <summary>Advanced options</summary>
+                            <div class="adv-body">
+                                <div class="field-row">
+                                    <label class="field">
+                                        <span>Confidence limits</span>
+                                        <select id="ci-method">
+                                            <option value="fieller">
+                                                Fieller (fiducial), recommended
+                                            </option>
+                                            <option value="delta">Delta method</option>
+                                        </select>
+                                    </label>
+                                    <label class="field">
+                                        <span>Abbott's correction</span>
+                                        <select id="abbott">
+                                            <option value="auto">
+                                                Automatic (control above 5%)
+                                            </option>
+                                            <option value="always">
+                                                Always, when control responded
+                                            </option>
+                                            <option value="never">Never</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div class="field-row">
+                                    <label class="field">
+                                        <span>Levels to report (%)</span>
+                                        <input
+                                            id="levels"
+                                            type="text"
+                                            value="50, 90, 95"
+                                            autocomplete="off"
+                                        />
+                                    </label>
+                                    <label class="field">
+                                        <span>Name of what responded</span>
+                                        <input
+                                            id="resp-label"
+                                            type="text"
+                                            value="dead"
+                                            autocomplete="off"
+                                        />
+                                    </label>
+                                </div>
+                                <label class="check">
+                                    <input id="hetero" type="checkbox" checked />
+                                    Widen limits when the model fits poorly (Finney's heterogeneity
+                                    factor)
+                                </label>
+                                <label class="check">
+                                    <input id="pool" type="checkbox" />
+                                    Pool rows that share a concentration (leave off to let
+                                    replicates test the fit)
+                                </label>
+                            </div>
+                        </details>
+
+                        <ul id="errors" class="issues" role="status" hidden></ul>
+                    </section>
+
+                    <section class="panel results" aria-labelledby="h-res">
+                        <h2 id="h-res">
+                            <span class="step" aria-hidden="true">3</span>
+                            Results
+                        </h2>
+                        <p id="sr-status" class="sr-only" role="status"></p>
+                        <div id="results"></div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="saved" class="saved-sec" aria-labelledby="h-saved">
+                <div class="wrap">
+                    <div class="panel saved-panel">
+                        <div class="saved-head">
+                            <div>
+                                <h2 id="h-saved">
+                                    Saved analyses
+                                    <span class="count" id="saved-count">0</span>
+                                </h2>
+                                <p class="hint">
+                                    Kept in this browser only. Export a file to back them up or move
+                                    them to another device.
+                                </p>
+                            </div>
+                            <div class="btn-row">
+                                <button type="button" class="btn" id="save-now">
+                                    Save current analysis
+                                </button>
+                                <button type="button" class="btn ghost" id="export-saved">
+                                    Export all
+                                </button>
+                                <label class="btn ghost file-btn" id="import-label">
+                                    Import
+                                    <input
+                                        type="file"
+                                        id="import-saved"
+                                        accept=".json,application/json"
+                                        class="sr-only"
+                                    />
+                                </label>
+                            </div>
+                        </div>
+                        <form id="save-form" class="save-form" hidden>
+                            <label class="field">
+                                <span>Name this analysis</span>
+                                <input
+                                    id="save-name"
+                                    type="text"
+                                    maxlength="80"
+                                    autocomplete="off"
+                                    placeholder="e.g. Extract A, 24 h"
+                                />
+                            </label>
+                            <div class="btn-row">
+                                <button type="submit" class="btn" id="save-confirm">Save</button>
+                                <button type="button" class="btn ghost" id="save-update" hidden>
+                                    Update saved version
+                                </button>
+                                <button type="button" class="btn ghost" id="save-cancel">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                        <p class="hint msg" id="saved-msg" role="status"></p>
+                        <ul class="saved-list" id="saved-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="band alt" aria-labelledby="h-more">
+                <div class="wrap">
+                    <h2 class="sec-title" id="h-more">Learn more</h2>
+                    <p class="sec-sub">Everything behind the numbers, one short page at a time.</p>
+                    <div class="grid4">
+                        <a class="link-card" href="how-it-works.html">
+                            <span class="ico">1</span>
+                            <h3>How it works</h3>
+                            <p>Three steps from raw counts to a result you can put in a report.</p>
+                            <span class="more">Read more →</span>
+                        </a>
+                        <a class="link-card" href="use-cases.html">
+                            <span class="ico">2</span>
+                            <h3>Use cases</h3>
+                            <p>Toxicology, agriculture, pharmacology: any yes or no response.</p>
+                            <span class="more">Read more →</span>
+                        </a>
+                        <a class="link-card" href="method.html">
+                            <span class="ico">3</span>
+                            <h3>Method</h3>
+                            <p>The statistics behind the numbers, and how they were checked.</p>
+                            <span class="more">Read more →</span>
+                        </a>
+                        <a class="link-card" href="faq.html">
+                            <span class="ico">4</span>
+                            <h3>FAQ</h3>
+                            <p>Probit or logit, Abbott correction, privacy and accuracy.</p>
+                            <span class="more">Read more →</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="site-foot">
+            <div class="wrap foot-grid">
+                <div class="foot-brand">
+                    <a class="brand" href="index.html">
+                        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+                            <circle cx="20" cy="20" r="20" fill="#d24a0b" />
+                            <path
+                                d="M9 29 C 21 29, 19 11, 31 11"
+                                fill="none"
+                                stroke="#fff"
+                                stroke-width="2.8"
+                                stroke-linecap="round"
+                            />
+                            <circle cx="20" cy="20.5" r="3" fill="#fff" />
+                        </svg>
+                        <span>
+                            Dose–Response
+                            <b>Analyzer</b>
+                        </span>
+                    </a>
+                    <p>
+                        Free probit and logit dose-response analysis for biologists, toxicologists
+                        and students. Runs in your browser; your data is never uploaded.
+                    </p>
+                </div>
+                <nav aria-label="Calculator links">
+                    <h2>Calculator</h2>
+                    <ul>
+                        <li><a href="index.html#tool">Open the calculator</a></li>
+                        <li><a href="index.html#saved">Saved analyses</a></li>
+                        <li><a href="how-it-works.html">How it works</a></li>
+                        <li><a href="use-cases.html">Use cases</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Learn links">
+                    <h2>Learn</h2>
+                    <ul>
+                        <li><a href="method.html">Method and validation</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="#top">Back to top</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Good to know</h2>
+                    <ul class="plain">
+                        <li>
+                            Results follow the standard Finney probit method. Other programs may
+                            give slightly different intervals because of differences in how control
+                            mortality and heterogeneity are handled.
+                        </li>
+                        <li>
+                            Your last session is remembered in this browser only. Clear all removes
+                            it. Analyses you save stay until you delete them.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="wrap foot-bar">
+                <span>
+                    ©
+                    <span id="year">2026</span>
+                    Dose–Response Analyzer
+                </span>
+                <span>
+                    Quantal responses only · Verify against your own method before publication
+                </span>
+            </div>
+        </footer>
+        <noscript>
+            <p class="noscript">
+                This calculator needs JavaScript. Everything runs in your browser and no data is
+                sent anywhere.
+            </p>
+        </noscript>
+        <script src="src/engine.js"></script>
+        <script src="src/helpers.js"></script>
+        <script src="src/chart.js"></script>
+        <script src="src/export.js"></script>
+        <script src="src/compare.js"></script>
+        <script src="src/history.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

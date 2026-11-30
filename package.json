@@ -1,0 +1,11 @@
+{
+    "name": "dose-response-analyzer",
+    "version": "1.0.0",
+    "description": "Probit and logit dose-response analysis (LC50 / LD50 / EC50) in the browser.",
+    "private": true,
+    "license": "UNLICENSED",
+    "engines": { "node": ">=18" },
+    "scripts": {
+        "test": "./run_tests.sh"
+    }
+}
